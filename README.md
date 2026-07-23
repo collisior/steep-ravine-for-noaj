@@ -1,5 +1,3 @@
-# steep-ravine-for-noaj
-
 # Steep Ravine Tide Watch
 
 A mobile-friendly, static web page that tracks when Steep Ravine Hot Springs

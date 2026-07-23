@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Steep Ravine Tide Watch — Hot Spring Window Finder</title>
+<meta name="description" content="Live minus-tide forecast for the Steep Ravine (Marin Tidal) Hot Springs near Stinson Beach, California.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>♨️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="grain"></div>
+
+<header class="site-head">
+  <div class="wrap site-head__row">
+    <div class="brand">
+      <span class="brand__mark">⌇</span>
+      <div class="brand__text">
+        <span class="brand__title">Steep Ravine Tide Watch</span>
+        <span class="brand__sub">Marin Tidal Hot Springs · Stinson Beach, CA</span>
+      </div>
+    </div>
+    <div class="asof" id="asOf">reading gauge…</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO: next best window readout -->
+  <section class="hero" id="hero" aria-live="polite">
+    <div class="hero__loading" id="heroLoading">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Pulling NOAA minus-tide predictions for Bolinas station 9414958…</p>
+    </div>
+  </section>
+
+  <!-- SIGNATURE: tide curve chart -->
+  <section class="panel chart-panel" id="chartPanel" hidden>
+    <div class="panel__head">
+      <h2>14‑Day Tide Curve</h2>
+      <p class="panel__hint">Shaded band = vent-exposure zone (≤ 0.5 ft). Dots mark qualifying low tides.</p>
+    </div>
+    <div class="chart-scroll">
+      <svg id="tideChart" viewBox="0 0 1200 360" preserveAspectRatio="none" role="img" aria-label="Tide height over the next fourteen days"></svg>
+    </div>
+    <div class="legend">
+      <span class="legend__item"><i class="dot dot--prime"></i>Prime (≤ −1.0 ft)</span>
+      <span class="legend__item"><i class="dot dot--good"></i>Good (&lt; 0 ft)</span>
+      <span class="legend__item"><i class="dot dot--marginal"></i>Marginal (0 – 0.5 ft)</span>
+    </div>
+  </section>
+
+  <!-- LIST: all upcoming windows -->
+  <section class="panel" id="windowsPanel" hidden>
+    <div class="panel__head">
+      <h2>Upcoming Windows, Next 14 Days</h2>
+      <p class="panel__hint">Every stretch where the tide drops to 0.5 ft or lower, soonest first.</p>
+    </div>
+    <div class="windows-list" id="windowsList"></div>
+  </section>
+
+  <!-- WEATHER + SURF -->
+  <section class="panel" id="weatherPanel" hidden>
+    <div class="panel__head">
+      <h2>Coast Conditions</h2>
+      <p class="panel__hint">Rocky Point / Steep Ravine, 37.884°N 122.628°W</p>
+    </div>
+    <div class="weather-now" id="weatherNow"></div>
+    <div class="weather-scroll">
+      <div class="weather-days" id="weatherDays"></div>
+    </div>
+  </section>
+
+  <section class="panel notes-panel">
+    <div class="panel__head">
+      <h2>Before You Go</h2>
+    </div>
+    <ul class="notes">
+      <li>Vents need a tide of roughly <strong>−1.0 ft or lower</strong> to fully clear the water; readings between 0 and 0.5 ft are marginal and may still be partly submerged.</li>
+      <li>Access is a steep, loose, unofficial trail down the bluff south of Stinson Beach — sturdy shoes, daylight or a headlamp, and caution are essential.</li>
+      <li>Plan to arrive <strong>45–60 minutes before</strong> the low tide window opens and leave before the incoming tide cuts off the rocky path back.</li>
+      <li>Rogue waves and slick rocks are the real hazard here — never turn your back on the ocean, and skip it entirely if swell or surf is up.</li>
+      <li>This is unpatrolled public coastline within Mount Tamalpais State Park land — pack out what you bring in.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Tide predictions: NOAA CO-OPS station 9414958 (Bolinas, Bolinas Lagoon). Weather &amp; swell: Open‑Meteo. Predictions only — not for navigation. Conditions on the ground can differ; use your judgment.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
