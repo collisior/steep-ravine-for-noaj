@@ -4,7 +4,7 @@
    No API keys required — both are free, CORS-enabled public APIs.
    ============================================================ */
 
-const NOAA_STATION = "9414958"; // Bolinas, Bolinas Lagoon — nearest NOAA harmonic station to Steep Ravine
+const NOAA_STATION = "9414906"; // Bolinas, Bolinas Lagoon — nearest NOAA harmonic station to Steep Ravine
 const SITE_LAT = 37.884113;
 const SITE_LON = -122.628116;
 const FORECAST_DAYS = 14;
